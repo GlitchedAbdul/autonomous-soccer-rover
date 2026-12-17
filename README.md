@@ -11,7 +11,7 @@ This repository covers the rover as a whole and goes deepest on the **movement a
 ## How it works
 
 1. The camera looks for red, green, or blue balls.
-2. If it sees one, the rover drives toward it. If not, it turns and looks again.
+2. If it sees one, the rover drives toward it. If not, it turns.
 3. An ultrasonic sensor on a servo sweeps the area to find the ball's distance and angle.
 4. The rover lines up, drives in, and closes the claw.
 5. A color sensor above the claw identifies the ball.
@@ -78,6 +78,28 @@ The amplifier was needed because the comparator module required about 0.47 V to 
 |---|---|---|
 | ![Sense resistors](images/sense-resistors.jpg) | ![Op-amp](images/op-amp.jpg) | ![Overcurrent module](images/overcurrent-module.jpg) |
 
+## Code
+
+The rover runs MicroPython. All the files in `code/` go on the Pico 2 together, and `main.py` runs the loop described above.
+
+| File | What it does |
+|---|---|
+| `main.py` | Main loop: look, approach, grab, identify, kick |
+| `motors.py` | Drive, turn, and stop, plus reading the overcurrent fault pins |
+| `encoder.py` | Distance traveled (rebuilt, see below) |
+| `scanner.py` | Sweeps the ultrasonic sensor to find the closest object |
+| `sensors.py` | Color sensor, solenoid, and obstacle sensors |
+| `claws.py` | Claw servos |
+| `camera.py` | Finds the ball by color and estimates its distance |
+| `arducam.py` | Camera driver |
+| `tcs34725.py` | Color sensor driver from Adafruit (MIT license) |
+
+Things to know about this version:
+
+- **`encoder.py` is a rebuild.** The original was not saved, so it was rewritten from the example in our report. Its pin numbers are placeholders, and it has not been run on the rover.
+- **The fault check is not called in the main loop.** `motors.py` can read the overcurrent signal, but `main.py` does not use it yet. The same goes for the obstacle sensors in `sensors.py`.
+- **The loop stops if no ball is found.** If both ultrasonic scans find nothing, `main.py` hits an error and shuts the motors off instead of searching again.
+
 ## Main parts
 
 | Part | Use |
@@ -103,6 +125,7 @@ The amplifier was needed because the comparator module required about 0.47 V to 
 ## Repository layout
 
 ```text
+code/                   MicroPython code for the Pico 2
 hardware/h-bridge/      KiCad project and fabrication files (gerbers)
 hardware/simulation/    LTspice simulation of the H-bridge
 images/                 Photos and diagrams
