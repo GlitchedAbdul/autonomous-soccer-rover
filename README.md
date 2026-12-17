@@ -4,6 +4,12 @@ A tracked rover built to find colored balls, grab them with a claw, and kick the
 
 Built by a team of three for ECE 3331 (Robotics Project Laboratory) at Texas Tech University, Spring 2026.
 
+## Demo video
+
+[![Watch the demo video](images/demo-thumbnail.jpg)](https://youtu.be/xN93ebTTdXk)
+
+[Watch the demo on YouTube](https://youtu.be/xN93ebTTdXk) (1 minute)
+
 | Side | Front |
 |---|---|
 | ![Rover from the side](images/rover.jpg) | ![Rover from the front](images/rover-front.jpg) |
