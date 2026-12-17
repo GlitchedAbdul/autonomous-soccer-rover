@@ -149,4 +149,6 @@ images/                 Photos and diagrams
 - **Ian Alvarado:** 3D design and printing, and camera ball detection
 - **Angel Garcia:** color sensing, ultrasonic scanning, claw and kicker, encoders, and obstacle avoidance
 
+We wrote and tested the rover's code together as a team.
+
 The comparator module was a course-provided board.
