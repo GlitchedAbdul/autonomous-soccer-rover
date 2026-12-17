@@ -1,10 +1,12 @@
 # Autonomous Soccer Rover
 
-A tracked rover that finds colored balls, grabs them with a claw, and kicks them, all on its own. It runs on a single Raspberry Pi Pico 2.
+A tracked rover built to find colored balls, grab them with a claw, and kick them, all on its own. It runs on a single Raspberry Pi Pico 2.
 
 Built by a team of three for ECE 3331 (Robotics Project Laboratory) at Texas Tech University, Spring 2026.
 
-![Finished rover](images/rover.jpg)
+| Side | Front |
+|---|---|
+| ![Rover from the side](images/rover.jpg) | ![Rover from the front](images/rover-front.jpg) |
 
 This repository covers the rover as a whole and goes deepest on the **movement and power system**, which was my part: the H-bridge PCB, motor drive, power distribution, and overcurrent protection.
 
@@ -60,6 +62,10 @@ The 9.6 V battery feeds two separate paths:
 
 - **Motors:** straight to the L298N
 - **Electronics:** through a buck converter to a 5 V rail for the Pico 2, sensors, and protection circuit
+
+| Buck converter and Pico 2 |
+|---|
+| <img src="images/buck-converter.jpg" width="420" alt="Buck converter reading 4.96 V next to the Pico 2"> |
 
 Keeping the paths separate helps keep motor noise and current spikes away from the electronics.
 
